@@ -4,9 +4,9 @@
 
 # ramenkuahpanas
 
-> In a warm bowl mix 2 tbsp soy, 1 tsp sugar, 1 tsp vinegar and 1 tsp garlic oil, pour in 350ml hot chicken stock, add 90-second noodles, a halved 6-minute egg and scallions, slurp before it cools.
+> Put 2 tbsp soy, sesame oil and garlic in a warm bowl, pour in 400ml simmering chicken stock, add noodles boiled 90 seconds, a 6-minute egg, scallion and chilli crisp on the egg so it stays crunchy.
 
-One sentence, 195 characters. The seasoning goes in the bowl first, under the stock, the way ramen shops build it. Everything else is just timing: noodles short, egg at six minutes, eat it hot.
+One sentence, 197 characters. The soy, sesame oil and garlic go in the warm bowl first so the stock seasons itself as it lands. Chilli crisp goes on the egg instead of into the broth, otherwise it goes soft before you get to it.
 
 ## Run
 
@@ -14,4 +14,4 @@ One sentence, 195 characters. The seasoning goes in the bowl first, under the st
 python3 main.py
 ```
 
-Writes the line to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` (or `/output`).
+Writes the line to `entry.txt` in `$MAKEFUN_OUTPUT_DIR`, or `/output` if that is not set.
