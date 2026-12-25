@@ -2,15 +2,16 @@ import os
 import tempfile
 
 LINE = (
-    "In a warm bowl mix 2 tbsp soy, 1 tsp sugar, 1 tsp vinegar and "
-    "1 tsp garlic oil, pour in 350ml hot chicken stock, add 90-second "
-    "noodles, a halved 6-minute egg and scallions, slurp before it cools."
+    "Put 2 tbsp soy, sesame oil and garlic in a warm bowl, pour in 400ml "
+    "simmering chicken stock, add noodles boiled 90 seconds, a 6-minute "
+    "egg, scallion and chilli crisp on the egg so it stays crunchy."
 )
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
     fd, tmp_path = tempfile.mkstemp(dir=out_dir, prefix=".entry-", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -18,7 +19,7 @@ def main():
             f.flush()
             os.fsync(f.fileno())
         os.chmod(tmp_path, 0o644)
-        os.replace(tmp_path, os.path.join(out_dir, "entry.txt"))
+        os.replace(tmp_path, target)
     except BaseException:
         try:
             os.unlink(tmp_path)
